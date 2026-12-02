@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 760" role="img" aria-labelledby="title description">
+  <title id="title">Diagrama de arquitectura actual de cuentas-api</title>
+  <desc id="description">Diagrama del arranque directo o despliegue WAR, que llevan al contexto de Spring Boot, junto con la configuracion, dependencias declaradas y prueba existente.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#526873"/>
+    </marker>
+    <marker id="arrow-dash" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#82949b"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #17313c; }
+      .title { font-size: 27px; font-weight: 700; fill: #ffffff; }
+      .subtitle { font-size: 14px; fill: #c7d7d9; }
+      .label { font-size: 12px; font-weight: 700; letter-spacing: 1px; fill: #536a73; }
+      .box-title { font-size: 16px; font-weight: 700; }
+      .box-copy { font-size: 13px; fill: #49616b; }
+      .small { font-size: 12px; fill: #49616b; }
+      .arrow { fill: none; stroke: #526873; stroke-width: 2.5; marker-end: url(#arrow); }
+      .dashed { fill: none; stroke: #82949b; stroke-width: 2; stroke-dasharray: 6 6; marker-end: url(#arrow-dash); }
+    </style>
+  </defs>
+
+  <rect width="1120" height="760" rx="18" fill="#f3f6f4"/>
+  <path d="M18 0 H1102 Q1120 0 1120 18 V116 H0 V18 Q0 0 18 0Z" fill="#17313c"/>
+  <rect x="48" y="35" width="7" height="51" rx="3.5" fill="#55b6a4"/>
+  <text class="title" x="76" y="59">CUENTAS API</text>
+  <text class="subtitle" x="76" y="84">Arquitectura implementada · Spring Boot · Java 21 · empaquetado WAR</text>
+  <text class="label" x="52" y="151">RUTAS DE INICIO</text>
+  <text class="label" x="746" y="151">APLICACION</text>
+
+  <rect x="52" y="174" width="258" height="100" rx="12" fill="#e2f2ef" stroke="#55a394" stroke-width="2"/>
+  <circle cx="78" cy="201" r="7" fill="#348a7c"/>
+  <text class="box-title" x="96" y="207">Ejecucion directa</text>
+  <text class="box-copy" x="76" y="235">CuentasApiApplication.main()</text>
+  <text class="small" x="76" y="255">Inicio desde la aplicacion Java</text>
+
+  <rect x="52" y="327" width="258" height="100" rx="12" fill="#fcebd4" stroke="#d49a48" stroke-width="2"/>
+  <circle cx="78" cy="354" r="7" fill="#bd7b24"/>
+  <text class="box-title" x="96" y="360">Despliegue WAR</text>
+  <text class="box-copy" x="76" y="388">Contenedor Servlet externo</text>
+  <text class="small" x="76" y="408">El contenedor hospeda la aplicacion</text>
+
+  <rect x="378" y="174" width="292" height="100" rx="12" fill="#ffffff" stroke="#b8c8ca" stroke-width="2"/>
+  <text class="box-title" x="402" y="207">SpringApplication.run()</text>
+  <text class="box-copy" x="402" y="235">Arranca Spring Boot</text>
+  <text class="small" x="402" y="255">Configuracion automatica y escaneo</text>
+
+  <rect x="378" y="327" width="292" height="100" rx="12" fill="#ffffff" stroke="#b8c8ca" stroke-width="2"/>
+  <text class="box-title" x="402" y="359">ServletInitializer</text>
+  <text class="box-copy" x="402" y="384">configure() registra la aplicacion</text>
+  <text class="small" x="402" y="405">SpringApplicationBuilder.sources(...)</text>
+
+  <rect x="746" y="215" width="322" height="176" rx="14" fill="#dce9f0" stroke="#527d91" stroke-width="2.5"/>
+  <rect x="746" y="215" width="322" height="45" rx="13" fill="#37657a"/>
+  <path d="M746 247 H1068 V260 H746Z" fill="#37657a"/>
+  <text x="772" y="245" font-size="17" font-weight="700" fill="#ffffff">Contexto Spring Boot</text>
+  <text class="box-copy" x="772" y="291">Aplicacion inicializada</text>
+  <line x1="772" y1="309" x2="1040" y2="309" stroke="#b4c8d0"/>
+  <text class="small" x="772" y="335">Classpath declara Spring MVC, Jersey,</text>
+  <text class="small" x="772" y="355">Security, JPA y H2</text>
+  <text class="small" x="772" y="377">No hay capas de negocio implementadas</text>
+
+  <path class="arrow" d="M310 224 H378"/>
+  <path class="arrow" d="M670 224 H706 Q724 224 746 250"/>
+  <path class="arrow" d="M310 377 H378"/>
+  <path class="arrow" d="M670 377 H708 Q727 377 746 350"/>
+
+  <text class="label" x="52" y="473">CONFIGURACION Y PRUEBA</text>
+  <rect x="52" y="493" width="258" height="94" rx="12" fill="#ffffff" stroke="#b8c8ca" stroke-width="2"/>
+  <text class="box-title" x="76" y="526">application.properties</text>
+  <text class="box-copy" x="76" y="552">Nombre: cuentas-api</text>
+  <text class="small" x="76" y="572">Configuracion de aplicacion</text>
+
+  <rect x="378" y="493" width="292" height="94" rx="12" fill="#ffffff" stroke="#b8c8ca" stroke-width="2"/>
+  <text class="box-title" x="402" y="526">CuentasApiApplicationTests</text>
+  <text class="box-copy" x="402" y="552">contextLoads()</text>
+  <text class="small" x="402" y="572">Comprueba que Spring inicia</text>
+
+  <rect x="746" y="493" width="322" height="94" rx="12" fill="#ffffff" stroke="#b8c8ca" stroke-width="2"/>
+  <text class="box-title" x="770" y="526">pom.xml</text>
+  <text class="box-copy" x="770" y="552">Java 21 · empaquetado WAR</text>
+  <text class="small" x="770" y="572">Dependencias y compilacion Maven</text>
+
+  <path class="dashed" d="M180 493 V455 Q180 447 190 447 H728 Q746 447 746 390"/>
+  <path class="dashed" d="M524 493 V455 Q524 447 536 447 H724 Q746 447 746 390"/>
+  <path class="dashed" d="M906 493 V415 Q906 402 906 391"/>
+
+  <rect x="52" y="626" width="1016" height="82" rx="12" fill="#fff1ed" stroke="#d77b68" stroke-width="2"/>
+  <circle cx="82" cy="667" r="14" fill="#ca624f"/>
+  <text x="77" y="673" font-size="18" font-weight="700" fill="#ffffff">!</text>
+  <text x="111" y="659" font-size="16" font-weight="700" fill="#7e362a">Estado funcional actual</text>
+  <text x="111" y="685" font-size="14" fill="#704e49">No se encontraron endpoints, controladores, entidades, repositorios ni operaciones de cuentas.</text>
+</svg>
