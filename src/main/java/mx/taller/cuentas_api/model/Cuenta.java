@@ -1,31 +1,55 @@
 package mx.taller.cuentas_api.model;
 
-import java.math.BigDecimal;
 
+import java.math.BigDecimal;
 import lombok.Getter;
 import lombok.Setter;
 import mx.taller.cuentas_api.exception.SaldoInsuficienteException;
+import mx.taller.cuentas_api.exception.DatoInvalidoException;
+
+
 
 @Getter
-
 public class Cuenta {
     @Setter
+
+
+
 
     private Long id;
     private String numero;
     private String nombre;
     private BigDecimal saldo;
 
+
+
+
+    //Ciclo 1: crea una cuenta con número, titular y saldo inicial en cero
     public Cuenta(String numero, String nombre) {
         this.numero = numero;
-        this.nombre = nombre;
+        crearTitular(nombre);
         this.saldo = BigDecimal.ZERO;
     }
 
+
+
+
+    //Ciclo 8 R3: saldo insuficiente
     public void cargar(BigDecimal monto) {
         if (saldo.compareTo(monto) < 0) {
             throw new SaldoInsuficienteException("El saldo es insuficiente");
         }
         saldo = saldo.subtract(monto);
     }
+
+
+    //Crear titular si es null o vacío 
+    public void crearTitular(String nombre) {
+        if (nombre == null || nombre.trim().isEmpty()) {
+            throw new DatoInvalidoException("El titular no puede ser vacío o nulo");
+        }
+        this.nombre = nombre;
+    }
+
+
 }

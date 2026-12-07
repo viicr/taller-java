@@ -1,8 +1,8 @@
 package mx.taller.cuentas_api.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertAll;
 
 import java.math.BigDecimal;
 
@@ -11,6 +11,8 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import mx.taller.cuentas_api.exception.SaldoInsuficienteException;
+//importar DatoInvalidoException
+import mx.taller.cuentas_api.exception.DatoInvalidoException;
 
 
 public class CuentaTest {
@@ -37,6 +39,19 @@ public class CuentaTest {
         );
     }
 
+    @Test //Este test verifica que se pueda cargar un no nulo o vacio
+    @DisplayName("Ciclo 2: cargar monto positivo")
+    public void TitularNulo() {
+        assertAll(
+            () -> assertThrows(
+                    DatoInvalidoException.class,
+                    () -> new Cuenta("1000000001", "  ")),
+            () -> assertThrows(
+                    DatoInvalidoException.class,
+                    () -> new Cuenta("1000000002", null))
+        );
+    }
+
     @Test
     @DisplayName("Ciclo 8 R3: saldo insuficiente")
     public void cargarMasQueElSaldoEsInsuficiente() {
@@ -46,6 +61,8 @@ public class CuentaTest {
 
         assertEquals(0, cuenta.getSaldo().compareTo(new BigDecimal("0.00")));
     }
+
+
 }
 
 
