@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import mx.taller.cuentas_api.exception.CuentaConSaldoException;
 import mx.taller.cuentas_api.exception.CuentaNoEncontradaException;
 import mx.taller.cuentas_api.model.Cuenta;
 import mx.taller.cuentas_api.repository.CuentaRepository;
@@ -46,11 +47,17 @@ public class CuentaServiceImpl implements CuentaService {
 
     @Override
     public Cuenta actualizarTitular(Long id, String titular) {
-        throw new UnsupportedOperationException("Pendiente: actualizarTitular");
+        Cuenta cuenta = consultar(id);
+        cuenta.actualizarTitular(titular);
+        return cuentaRepository.save(cuenta);
     }
 
     @Override
     public void cerrar(Long id) {
-        throw new UnsupportedOperationException("Pendiente: cerrar");
+        Cuenta cuenta = consultar(id);
+        if (cuenta.getSaldo().compareTo(BigDecimal.ZERO) > 0) {
+            throw new CuentaConSaldoException("No se puede cerrar una cuenta con saldo");
+        }
+        cuentaRepository.deleteById(id);
     }
 }

@@ -36,7 +36,8 @@ public class Cuenta {
 
     public Cuenta(String numero, String nombre, BigDecimal saldoInicial) {
         this.numero = numero;
-        crearTitular(nombre);
+        validarTitular(nombre);
+        this.nombre = nombre;
         if (saldoInicial.signum() < 0) {
             throw new MontoInvalidoException("El saldo inicial no puede ser negativo");
         }
@@ -61,10 +62,19 @@ public class Cuenta {
 
     //Crear titular si es null o vacío 
     public void crearTitular(String nombre) {
+        validarTitular(nombre);
+        this.nombre = nombre;
+    }
+
+    private void validarTitular(String nombre) {
         if (nombre == null || nombre.trim().isEmpty()) {
             throw new DatoInvalidoException("El titular no puede ser vacío o nulo");
         }
-        this.nombre = nombre;
+    }
+
+    public void actualizarTitular(String titular) {
+        validarTitular(titular);
+        this.nombre = titular;
     }
 
     public void abonar(BigDecimal monto) {
