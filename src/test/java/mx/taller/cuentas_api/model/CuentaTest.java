@@ -60,6 +60,16 @@ public class CuentaTest {
     }
 
     @Test
+    @DisplayName("Ciclo 5 (R2): abonar cero o un monto negativo es inválido")
+    public void abonarMontoNoPositivoEsInvalido() {
+        assertAll(
+                () -> assertThrows(MontoInvalidoException.class, () -> cuenta.abonar(BigDecimal.ZERO)),
+                () -> assertThrows(MontoInvalidoException.class, () -> cuenta.abonar(new BigDecimal("-5"))));
+
+        assertEquals(0, new BigDecimal("100.00").compareTo(cuenta.getSaldo()));
+    }
+
+    @Test
     @DisplayName("Ciclo 8 (R3): cargar más que el saldo lanza saldo insuficiente y no lo cambia")
     public void cargarMasQueElSaldoEsInsuficiente() {
         assertThrows(SaldoInsuficienteException.class,

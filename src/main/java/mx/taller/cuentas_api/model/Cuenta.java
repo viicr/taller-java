@@ -60,6 +60,9 @@ public class Cuenta {
     }
 
     public void abonar(BigDecimal monto) {
+        if (monto.signum() <= 0) {
+            throw new MontoInvalidoException("El monto debe ser mayor que cero");
+        }
         saldo = saldo.add(monto);
     }
 
