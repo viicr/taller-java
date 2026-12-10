@@ -1,8 +1,9 @@
 package mx.taller.cuentas_api.model;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertAll;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.math.BigDecimal;
 
@@ -10,69 +11,62 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import mx.taller.cuentas_api.exception.SaldoInsuficienteException;
-//importar DatoInvalidoException
 import mx.taller.cuentas_api.exception.DatoInvalidoException;
 import mx.taller.cuentas_api.exception.MontoInvalidoException;
-
+import mx.taller.cuentas_api.exception.SaldoInsuficienteException;
 
 public class CuentaTest {
+
     private Cuenta cuenta;
 
     @BeforeEach
     public void preparar() {
-        cuenta = new Cuenta("1000000000", "Victoria");
+        cuenta = new Cuenta("1000000000", "Victoria", new BigDecimal("100.00"));
     }
 
     @Test
-    @DisplayName("Ciclo 1: guarda el número de cuenta, titular y saldo inicial y su ID es null")
-    public void crearCreada() {
-        //Guarda número de cuenta, titular y saldo inicial para futuras verificaciones
-        String numero = cuenta.getNumero();
-        String nombre = cuenta.getNombre();
-        BigDecimal saldo = cuenta.getSaldo();   
-
-
-        org.junit.jupiter.api.Assertions.assertAll(
-                () -> assertEquals("1000000000", numero),
-                () -> assertEquals("Victoria", nombre),
-                () -> assertEquals(0, saldo.compareTo(BigDecimal.ZERO))
-        );
-    }
-
-    @Test //Este test verifica que se pueda cargar un no nulo o vacio
-    @DisplayName("Ciclo 2: cargar monto positivo")
-    public void TitularNulo() {
+    @DisplayName("Ciclo 1: guarda número, titular y saldo inicial, y su ID es null")
+    public void crearCuenta() {
         assertAll(
-            () -> assertThrows(
-                    DatoInvalidoException.class,
-                    () -> new Cuenta("1000000001", "  ")),
-            () -> assertThrows(
-                    DatoInvalidoException.class,
-                    () -> new Cuenta("1000000002", null))
-        );
+                () -> assertEquals("1000000000", cuenta.getNumero()),
+                () -> assertEquals("Victoria", cuenta.getNombre()),
+                () -> assertEquals(0, new BigDecimal("100.00").compareTo(cuenta.getSaldo())),
+                () -> assertNull(cuenta.getId()));
     }
 
     @Test
-    @DisplayName("Ciclo 3: saldo inicial negativo")
+    @DisplayName("Ciclo 2 (R1): el titular vacío o nulo es un dato inválido")
+    public void titularVacioONuloEsInvalido() {
+        assertAll(
+                () -> assertThrows(DatoInvalidoException.class,
+                        () -> new Cuenta("1000000001", "  ", BigDecimal.ZERO)),
+                () -> assertThrows(DatoInvalidoException.class,
+                        () -> new Cuenta("1000000002", null, BigDecimal.ZERO)));
+    }
+
+    @Test
+    @DisplayName("Ciclo 3 (R1): el saldo inicial negativo es un monto inválido")
     public void saldoInicialNegativoEsInvalido() {
-        assertThrows(
-                MontoInvalidoException.class,
+        assertThrows(MontoInvalidoException.class,
                 () -> new Cuenta("1000000003", "Victoria", new BigDecimal("-0.01")));
     }
 
     @Test
-    @DisplayName("Ciclo 8 R3: saldo insuficiente")
-    public void cargarMasQueElSaldoEsInsuficiente() {
-        assertThrows(
-                SaldoInsuficienteException.class,
-                () -> cuenta.cargar(new BigDecimal("100.1")));
+    @DisplayName("Ciclo 4: abonar suma el monto al saldo")
+    public void abonarSumaAlSaldo() {
+        cuenta.abonar(new BigDecimal("50.00"));
 
-        assertEquals(0, cuenta.getSaldo().compareTo(new BigDecimal("0.00")));
+        assertEquals(0, new BigDecimal("150.00").compareTo(cuenta.getSaldo()));
     }
 
+    @Test
+    @DisplayName("Ciclo 8 (R3): cargar más que el saldo lanza saldo insuficiente y no lo cambia")
+    public void cargarMasQueElSaldoEsInsuficiente() {
+        assertThrows(SaldoInsuficienteException.class,
+                () -> cuenta.cargar(new BigDecimal("100.01")));
 
+        assertEquals(0, new BigDecimal("100.00").compareTo(cuenta.getSaldo()));
+    }
 }
-
 
 

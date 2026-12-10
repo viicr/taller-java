@@ -59,5 +59,9 @@ public class Cuenta {
         this.nombre = nombre;
     }
 
+    public void abonar(BigDecimal monto) {
+        saldo = saldo.add(monto);
+    }
+
 
 }
