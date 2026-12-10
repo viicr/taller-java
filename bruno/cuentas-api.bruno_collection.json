@@ -1,8 +1,7 @@
-
 {
   "info": {
     "name": "cuentas-api",
-    "description": "Colección del taller Java Full Practice. Variable baseUrl = http://localhost:8081. Los ids dependen del orden: después de reiniciar la aplicación, envía las peticiones en orden, de la 01 a la 12.",
+    "description": "Colección del taller Java Full Practice. Variable baseUrl = http://localhost:8081. Autenticación básica a nivel de colección (taller / taller123, solo para práctica): cada petición la hereda, salvo la 13 y la 14, que prueban el 401. Los ids dependen del orden: después de reiniciar la aplicación, envía las peticiones en orden, de la 01 a la 14.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -313,8 +312,91 @@
         "description": "Espera: 404 y { \"codigo\": \"NO_ENCONTRADO\", ... }"
       },
       "response": []
+    },
+    {
+      "name": "13 Listar sin credenciales",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/cuentas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "cuentas"
+          ]
+        },
+        "description": "Espera: 401 (página HTML) y la cabecera WWW-Authenticate: Basic. Esta petición no hereda la autenticación de la colección"
+      },
+      "response": []
+    },
+    {
+      "name": "14 Abrir con contraseña incorrecta",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "otra",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "taller",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/cuentas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "cuentas"
+          ]
+        },
+        "description": "Espera: 401. La contraseña no coincide con la de application.properties; la cuenta no se crea",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"titular\": \"Carla Díaz\",\n  \"saldoInicial\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": []
     }
   ],
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {
+        "key": "password",
+        "value": "taller123",
+        "type": "string"
+      },
+      {
+        "key": "username",
+        "value": "taller",
+        "type": "string"
+      }
+    ]
+  },
   "variable": [
     {
       "key": "baseUrl",
