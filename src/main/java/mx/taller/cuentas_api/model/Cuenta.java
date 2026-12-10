@@ -2,8 +2,16 @@ package mx.taller.cuentas_api.model;
 
 
 import java.math.BigDecimal;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.AccessLevel;
 import lombok.Getter;
-import lombok.Setter;
+import lombok.NoArgsConstructor;
 import mx.taller.cuentas_api.exception.SaldoInsuficienteException;
 import mx.taller.cuentas_api.exception.DatoInvalidoException;
 import mx.taller.cuentas_api.exception.MontoInvalidoException;
@@ -12,18 +20,26 @@ import mx.taller.cuentas_api.enums.EstatusCuenta;
 import mx.taller.cuentas_api.util.MontoUtil;
 
 
-
+@NoArgsConstructor (access = AccessLevel.PROTECTED)
+@Entity
 @Getter
+@Table(name = "cuenta")
+
 public class Cuenta {
-    @Setter
-
-
-
-
+    @Id
+    @GeneratedValue (strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(name = "numero", unique = true)
     private String numero;
+
+    @Column(name = "nombre", length = 100)
     private String nombre;
+
+    @Column(name = "saldo", precision = 15, scale = 2)
     private BigDecimal saldo;
+
+    @Column(name = "estatus")
     private EstatusCuenta estatus = EstatusCuenta.ACTIVA;
 
 

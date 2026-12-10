@@ -1,94 +1,144 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 760" role="img" aria-labelledby="title description">
-  <title id="title">Diagrama de arquitectura actual de cuentas-api</title>
-  <desc id="description">Diagrama del arranque directo o despliegue WAR, que llevan al contexto de Spring Boot, junto con la configuracion, dependencias declaradas y prueba existente.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1680" role="img" aria-labelledby="title description">
+  <title id="title">Arquitectura actual de cuentas-api</title>
+  <desc id="description">Diagrama del flujo, capas, clases, estructura de carpetas, pruebas y experiencia actual de consumo de la API Cuentas, según el código del proyecto.</desc>
   <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
-      <path d="M0,0 L10,5 L0,10 z" fill="#526873"/>
-    </marker>
-    <marker id="arrow-dash" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
-      <path d="M0,0 L10,5 L0,10 z" fill="#82949b"/>
-    </marker>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#526873"/></marker>
     <style>
-      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #17313c; }
-      .title { font-size: 27px; font-weight: 700; fill: #ffffff; }
-      .subtitle { font-size: 14px; fill: #c7d7d9; }
-      .label { font-size: 12px; font-weight: 700; letter-spacing: 1px; fill: #536a73; }
-      .box-title { font-size: 16px; font-weight: 700; }
-      .box-copy { font-size: 13px; fill: #49616b; }
-      .small { font-size: 12px; fill: #49616b; }
-      .arrow { fill: none; stroke: #526873; stroke-width: 2.5; marker-end: url(#arrow); }
-      .dashed { fill: none; stroke: #82949b; stroke-width: 2; stroke-dasharray: 6 6; marker-end: url(#arrow-dash); }
+      text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#17313c}
+      .title{font-size:34px;font-weight:700;fill:#fff}.subtitle{font-size:17px;fill:#c8d8dc}
+      .section{font-size:15px;font-weight:700;letter-spacing:1.2px;fill:#49666f}
+      .head{font-size:20px;font-weight:700}.body{font-size:16px;fill:#405b64}.small{font-size:14px;fill:#49616b}
+      .code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;fill:#31525e}
+      .card{fill:#fff;stroke:#bfcecf;stroke-width:2}.edge{fill:none;stroke:#526873;stroke-width:3;marker-end:url(#arrow)}
+      .soft{fill:#f8fbfa;stroke:#bfcecf;stroke-width:2}.tag{font-size:13px;font-weight:700;letter-spacing:.5px}
     </style>
   </defs>
+  <rect width="1800" height="1680" rx="20" fill="#f2f6f4"/>
+  <path d="M20 0H1780Q1800 0 1800 20V125H0V20Q0 0 20 0Z" fill="#17313c"/>
+  <rect x="55" y="34" width="8" height="60" rx="4" fill="#55b6a4"/>
+  <text class="title" x="85" y="67">CUENTAS API · ARQUITECTURA ACTUAL</text>
+  <text class="subtitle" x="85" y="99">Java 21 · Spring Boot · Jersey REST · Maven · WAR · puerto 8081</text>
 
-  <rect width="1120" height="760" rx="18" fill="#f3f6f4"/>
-  <path d="M18 0 H1102 Q1120 0 1120 18 V116 H0 V18 Q0 0 18 0Z" fill="#17313c"/>
-  <rect x="48" y="35" width="7" height="51" rx="3.5" fill="#55b6a4"/>
-  <text class="title" x="76" y="59">CUENTAS API</text>
-  <text class="subtitle" x="76" y="84">Arquitectura implementada · Spring Boot · Java 21 · empaquetado WAR</text>
-  <text class="label" x="52" y="151">RUTAS DE INICIO</text>
-  <text class="label" x="746" y="151">APLICACION</text>
+  <text class="section" x="55" y="164">1 · CONSUMO Y FLUJO PRINCIPAL</text>
+  <rect x="55" y="184" width="340" height="310" rx="16" fill="#e9f4f2" stroke="#55a394" stroke-width="2.5"/>
+  <text class="head" x="82" y="222">Cliente de la API</text>
+  <text class="body" x="82" y="255">Bruno / cualquier cliente HTTP</text>
+  <text class="body" x="82" y="282">Envía y recibe JSON.</text>
+  <line x1="82" y1="302" x2="365" y2="302" stroke="#c6d9d5" stroke-width="2"/>
+  <text class="small" x="82" y="332">Colección disponible: bruno/</text>
+  <text class="small" x="82" y="355">cuentas-api.bruno_collection.json</text>
+  <text class="small" x="82" y="392">Experiencia actual: interfaz de servicio</text>
+  <text class="small" x="82" y="414">para integradores; no hay UI web/móvil.</text>
+  <text class="small" x="82" y="451">Base local: http://localhost:8081</text>
+  <text class="small" x="82" y="474">Todas las rutas requieren HTTP Basic.</text>
 
-  <rect x="52" y="174" width="258" height="100" rx="12" fill="#e2f2ef" stroke="#55a394" stroke-width="2"/>
-  <circle cx="78" cy="201" r="7" fill="#348a7c"/>
-  <text class="box-title" x="96" y="207">Ejecucion directa</text>
-  <text class="box-copy" x="76" y="235">CuentasApiApplication.main()</text>
-  <text class="small" x="76" y="255">Inicio desde la aplicacion Java</text>
+  <rect x="455" y="184" width="300" height="310" rx="16" fill="#fff4df" stroke="#d49a48" stroke-width="2.5"/>
+  <text class="head" x="482" y="222">Spring Security</text>
+  <text class="code" x="482" y="253">config/SecurityConfig</text>
+  <text class="body" x="482" y="290">Protege todas las solicitudes</text>
+  <text class="body" x="482" y="314">con autenticación HTTP Basic.</text>
+  <text class="small" x="482" y="355">CSRF deshabilitado para esta API.</text>
+  <text class="small" x="482" y="390">Usuario de desarrollo configurado</text>
+  <text class="small" x="482" y="412">en application.properties.</text>
+  <text class="small" x="482" y="459">Control de acceso antes de Jersey.</text>
 
-  <rect x="52" y="327" width="258" height="100" rx="12" fill="#fcebd4" stroke="#d49a48" stroke-width="2"/>
-  <circle cx="78" cy="354" r="7" fill="#bd7b24"/>
-  <text class="box-title" x="96" y="360">Despliegue WAR</text>
-  <text class="box-copy" x="76" y="388">Contenedor Servlet externo</text>
-  <text class="small" x="76" y="408">El contenedor hospeda la aplicacion</text>
+  <rect x="815" y="184" width="355" height="310" rx="16" fill="#eaf0f7" stroke="#7894b0" stroke-width="2.5"/>
+  <text class="head" x="842" y="222">Jersey · capa REST</text>
+  <text class="code" x="842" y="253">config/JerseyConfig</text>
+  <text class="body" x="842" y="290">Registra CuentaResource y los</text>
+  <text class="body" x="842" y="314">mapeadores de excepciones.</text>
+  <line x1="842" y1="337" x2="1138" y2="337" stroke="#cbd7e0" stroke-width="2"/>
+  <text class="small" x="842" y="368">CuentaResource · /cuentas</text>
+  <text class="small" x="842" y="394">GET    /cuentas · listar</text>
+  <text class="small" x="842" y="420">GET    /cuentas/{id} · consultar</text>
+  <text class="small" x="842" y="446">POST   /cuentas · abrir</text>
+  <text class="small" x="842" y="472">PUT /{id} · titular · DELETE /{id}</text>
 
-  <rect x="378" y="174" width="292" height="100" rx="12" fill="#ffffff" stroke="#b8c8ca" stroke-width="2"/>
-  <text class="box-title" x="402" y="207">SpringApplication.run()</text>
-  <text class="box-copy" x="402" y="235">Arranca Spring Boot</text>
-  <text class="small" x="402" y="255">Configuracion automatica y escaneo</text>
+  <rect x="1230" y="184" width="515" height="310" rx="16" fill="#e3f0e9" stroke="#6da487" stroke-width="2.5"/>
+  <text class="head" x="1257" y="222">Servicios y dominio</text>
+  <text class="code" x="1257" y="255">CuentaService → CuentaServiceImpl</text>
+  <text class="small" x="1257" y="284">Orquesta apertura, consulta, listado,</text>
+  <text class="small" x="1257" y="306">actualización de titular y cierre.</text>
+  <text class="code" x="1257" y="341">Cuenta · EstatusCuenta · MontoUtil</text>
+  <text class="small" x="1257" y="370">Modelo y reglas de saldo, titular y estado.</text>
+  <text class="code" x="1257" y="405">CuentaRepository → CuentaInMemoryRepository</text>
+  <text class="small" x="1257" y="434">Almacena cuentas en memoria (ConcurrentHashMap);</text>
+  <text class="small" x="1257" y="456">los datos no persisten al reiniciar.</text>
+  <text class="small" x="1257" y="480">El repositorio es el punto de sustitución por BD.</text>
 
-  <rect x="378" y="327" width="292" height="100" rx="12" fill="#ffffff" stroke="#b8c8ca" stroke-width="2"/>
-  <text class="box-title" x="402" y="359">ServletInitializer</text>
-  <text class="box-copy" x="402" y="384">configure() registra la aplicacion</text>
-  <text class="small" x="402" y="405">SpringApplicationBuilder.sources(...)</text>
+  <path class="edge" d="M395 337H455"/><path class="edge" d="M755 337H815"/><path class="edge" d="M1170 337H1230"/>
 
-  <rect x="746" y="215" width="322" height="176" rx="14" fill="#dce9f0" stroke="#527d91" stroke-width="2.5"/>
-  <rect x="746" y="215" width="322" height="45" rx="13" fill="#37657a"/>
-  <path d="M746 247 H1068 V260 H746Z" fill="#37657a"/>
-  <text x="772" y="245" font-size="17" font-weight="700" fill="#ffffff">Contexto Spring Boot</text>
-  <text class="box-copy" x="772" y="291">Aplicacion inicializada</text>
-  <line x1="772" y1="309" x2="1040" y2="309" stroke="#b4c8d0"/>
-  <text class="small" x="772" y="335">Classpath declara Spring MVC, Jersey,</text>
-  <text class="small" x="772" y="355">Security, JPA y H2</text>
-  <text class="small" x="772" y="377">No hay capas de negocio implementadas</text>
+  <text class="section" x="55" y="552">2 · COMPONENTES TRANSVERSALES Y LÍMITES FUNCIONALES</text>
+  <rect class="card" x="55" y="574" width="535" height="225" rx="14"/>
+  <text class="head" x="82" y="613">Contratos de entrada y salida</text>
+  <text class="code" x="82" y="649">dto/CuentaRequestDto</text>
+  <text class="small" x="310" y="649">Datos de apertura/actualización.</text>
+  <text class="code" x="82" y="679">dto/OperacionRequestDto</text>
+  <text class="small" x="310" y="679">Solicitud de operación de cuenta.</text>
+  <text class="code" x="82" y="709">dto/ErrorDto</text>
+  <text class="small" x="310" y="709">Formato de error de negocio.</text>
+  <text class="small" x="82" y="760">JSON mantiene un contrato entendible para clientes.</text>
 
-  <path class="arrow" d="M310 224 H378"/>
-  <path class="arrow" d="M670 224 H706 Q724 224 746 250"/>
-  <path class="arrow" d="M310 377 H378"/>
-  <path class="arrow" d="M670 377 H708 Q727 377 746 350"/>
+  <rect class="card" x="625" y="574" width="560" height="225" rx="14"/>
+  <text class="head" x="652" y="613">Errores y reglas de negocio</text>
+  <text class="code" x="652" y="649">exception/</text>
+  <text class="small" x="790" y="649">ReglaNegocio, dato/monto inválido,</text>
+  <text class="small" x="790" y="672">cuenta no encontrada/bloqueada/con saldo,</text>
+  <text class="small" x="790" y="695">saldo insuficiente y recurso no encontrado.</text>
+  <text class="code" x="652" y="730">mapper/</text>
+  <text class="small" x="790" y="730">Traduce errores a respuestas HTTP/JSON.</text>
+  <text class="small" x="652" y="770">Errores explícitos mejoran diagnóstico e integración.</text>
 
-  <text class="label" x="52" y="473">CONFIGURACION Y PRUEBA</text>
-  <rect x="52" y="493" width="258" height="94" rx="12" fill="#ffffff" stroke="#b8c8ca" stroke-width="2"/>
-  <text class="box-title" x="76" y="526">application.properties</text>
-  <text class="box-copy" x="76" y="552">Nombre: cuentas-api</text>
-  <text class="small" x="76" y="572">Configuracion de aplicacion</text>
+  <rect x="1220" y="574" width="525" height="225" rx="14" fill="#fff1ed" stroke="#d77b68" stroke-width="2"/>
+  <text x="1247" y="613" font-size="20" font-weight="700" fill="#7e362a">Alcance de la API y UX</text>
+  <text class="small" x="1247" y="649">Las rutas publican CRUD básico de cuentas.</text>
+  <text class="small" x="1247" y="674">Cuenta también contiene abonar, cargar, bloquear</text>
+  <text class="small" x="1247" y="697">y desbloquear; no hay endpoints REST para esas</text>
+  <text class="small" x="1247" y="720">operaciones todavía. OperacionRequestDto tampoco</text>
+  <text class="small" x="1247" y="743">aparece en las rutas actuales.</text>
+  <text class="small" x="1247" y="777">No se identificó persistencia JPA activa.</text>
 
-  <rect x="378" y="493" width="292" height="94" rx="12" fill="#ffffff" stroke="#b8c8ca" stroke-width="2"/>
-  <text class="box-title" x="402" y="526">CuentasApiApplicationTests</text>
-  <text class="box-copy" x="402" y="552">contextLoads()</text>
-  <text class="small" x="402" y="572">Comprueba que Spring inicia</text>
+  <text class="section" x="55" y="858">3 · ARRANQUE, CONFIGURACIÓN, PRUEBAS Y ESTRUCTURA DEL REPOSITORIO</text>
+  <rect class="card" x="55" y="881" width="815" height="340" rx="14"/>
+  <text class="head" x="82" y="920">Código de producción · src/main/</text>
+  <text class="code" x="82" y="954">java/mx/taller/cuentas_api/</text>
+  <text class="small" x="124" y="980">CuentasApiApplication · punto de entrada Spring Boot.</text>
+  <text class="small" x="124" y="1004">ServletInitializer · despliegue WAR en Servlet externo.</text>
+  <text class="small" x="124" y="1028">config/ · JerseyConfig, SecurityConfig, InicioRunner.</text>
+  <text class="small" x="124" y="1052">resource/ · CuentaResource; service/ · contratos.</text>
+  <text class="small" x="124" y="1076">service/impl/ · CuentaServiceImpl, NumeroCuentaServiceImpl.</text>
+  <text class="small" x="124" y="1100">repository/ · interfaz y repositorio en memoria.</text>
+  <text class="small" x="124" y="1124">model/, enums/ · Cuenta y EstatusCuenta.</text>
+  <text class="small" x="124" y="1148">dto/, exception/, mapper/, util/ · contratos, errores, conversión y monto.</text>
+  <text class="code" x="82" y="1185">resources/application.properties</text>
+  <text class="small" x="365" y="1185">Nombre, puerto, logging y configuración de seguridad.</text>
 
-  <rect x="746" y="493" width="322" height="94" rx="12" fill="#ffffff" stroke="#b8c8ca" stroke-width="2"/>
-  <text class="box-title" x="770" y="526">pom.xml</text>
-  <text class="box-copy" x="770" y="552">Java 21 · empaquetado WAR</text>
-  <text class="small" x="770" y="572">Dependencias y compilacion Maven</text>
+  <rect class="card" x="900" y="881" width="845" height="340" rx="14"/>
+  <text class="head" x="927" y="920">Pruebas, herramientas y construcción</text>
+  <text class="code" x="927" y="954">src/test/java/</text>
+  <text class="small" x="1085" y="954">Pruebas de contexto, Cuenta, servicios y MontoUtil.</text>
+  <text class="small" x="1085" y="978">Incluye pruebas unitarias del servicio con casos de negocio.</text>
+  <text class="code" x="927" y="1014">bruno/</text>
+  <text class="small" x="1085" y="1014">Colección para probar endpoints como consumidor.</text>
+  <text class="code" x="927" y="1050">pom.xml · mvnw</text>
+  <text class="small" x="1085" y="1050">Dependencias/build Maven y wrapper; Java 21, WAR.</text>
+  <text class="small" x="1085" y="1074">Spring MVC, Jersey y Security declarados; JPA/H2</text>
+  <text class="small" x="1085" y="1098">declarados, con auto-configuración de BD excluida.</text>
+  <text class="code" x="927" y="1134">docs/ · README.md · HELP.md · .github/</text>
+  <text class="small" x="927" y="1160">Documentación, ayuda y configuración del repositorio.</text>
+  <text class="code" x="927" y="1190">target/</text>
+  <text class="small" x="1010" y="1190">Salida generada por Maven; no es fuente mantenida.</text>
 
-  <path class="dashed" d="M180 493 V455 Q180 447 190 447 H728 Q746 447 746 390"/>
-  <path class="dashed" d="M524 493 V455 Q524 447 536 447 H724 Q746 447 746 390"/>
-  <path class="dashed" d="M906 493 V415 Q906 402 906 391"/>
+  <rect x="55" y="1247" width="1690" height="142" rx="14" fill="#fff8e9" stroke="#d6ad61" stroke-width="2"/>
+  <text class="head" x="82" y="1287">Nota de estructura: paquete impl/ raíz</text>
+  <text class="small" x="82" y="1317">Hay clases antiguas/duplicadas en java/mx/taller/cuentas_api/impl/ (incluida una interfaz CuentaServiceImpl).</text>
+  <text class="small" x="82" y="1343">La implementación conectada al contrato actual vive en service/impl/. Conviene revisar/eliminar el legado para evitar confusión.</text>
+  <text class="small" x="82" y="1370">Importancia del proyecto: concentra reglas de cuenta, control de acceso y una API reutilizable; la capa de repositorio permite evolucionar a persistencia duradera.</text>
 
-  <rect x="52" y="626" width="1016" height="82" rx="12" fill="#fff1ed" stroke="#d77b68" stroke-width="2"/>
-  <circle cx="82" cy="667" r="14" fill="#ca624f"/>
-  <text x="77" y="673" font-size="18" font-weight="700" fill="#ffffff">!</text>
-  <text x="111" y="659" font-size="16" font-weight="700" fill="#7e362a">Estado funcional actual</text>
-  <text x="111" y="685" font-size="14" fill="#704e49">No se encontraron endpoints, controladores, entidades, repositorios ni operaciones de cuentas.</text>
+  <rect x="55" y="1420" width="1690" height="194" rx="16" fill="#17313c"/>
+  <text x="86" y="1464" font-size="21" font-weight="700" fill="#fff">RESUMEN DE UX Y ESTADO ACTUAL</text>
+  <text x="86" y="1502" font-size="17" fill="#d5e2e3">Para el consumidor: autenticar → enviar JSON → recibir cuenta o error HTTP; Bruno ofrece una forma directa de explorar el servicio.</text>
+  <text x="86" y="1533" font-size="17" fill="#d5e2e3">Para el usuario final: todavía no hay interfaz gráfica. Seguridad Basic y credenciales de desarrollo deben reemplazarse/configurarse</text>
+  <text x="86" y="1560" font-size="17" fill="#d5e2e3">adecuadamente antes de exponer el servicio. Los datos viven en memoria y se pierden al reiniciar; no tratar como banca productiva.</text>
+  <text x="86" y="1593" font-size="14" fill="#9fb9bd">Diagrama generado a partir de la estructura y el código presentes en el repositorio.</text>
 </svg>
