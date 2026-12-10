@@ -7,6 +7,7 @@ import lombok.Setter;
 import mx.taller.cuentas_api.exception.SaldoInsuficienteException;
 import mx.taller.cuentas_api.exception.DatoInvalidoException;
 import mx.taller.cuentas_api.exception.MontoInvalidoException;
+import mx.taller.cuentas_api.enums.EstatusCuenta;
 import mx.taller.cuentas_api.util.MontoUtil;
 
 
@@ -22,6 +23,7 @@ public class Cuenta {
     private String numero;
     private String nombre;
     private BigDecimal saldo;
+    private EstatusCuenta estatus = EstatusCuenta.ACTIVA;
 
 
 
