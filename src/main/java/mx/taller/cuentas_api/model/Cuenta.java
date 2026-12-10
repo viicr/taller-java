@@ -68,5 +68,9 @@ public class Cuenta {
         saldo = saldo.add(monto);
     }
 
+    public void bloquear() {
+        estatus = EstatusCuenta.BLOQUEADA;
+    }
+
 
 }

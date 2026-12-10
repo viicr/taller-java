@@ -42,6 +42,14 @@ public class CuentaTest {
     }
 
     @Test
+    @DisplayName("Ciclo 10: bloquear deja la cuenta bloqueada")
+    public void bloquearDejaLaCuentaBloqueada() {
+        cuenta.bloquear();
+
+        assertEquals(EstatusCuenta.BLOQUEADA, cuenta.getEstatus());
+    }
+
+    @Test
     @DisplayName("Ciclo 2 (R1): el titular vacío o nulo es un dato inválido")
     public void titularVacioONuloEsInvalido() {
         assertAll(
