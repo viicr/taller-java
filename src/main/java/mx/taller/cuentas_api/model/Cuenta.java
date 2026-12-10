@@ -5,6 +5,8 @@ import java.math.BigDecimal;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -23,7 +25,7 @@ import mx.taller.cuentas_api.util.MontoUtil;
 @NoArgsConstructor (access = AccessLevel.PROTECTED)
 @Entity
 @Getter
-@Table(name = "cuenta")
+@Table(name = "cuentas")
 
 public class Cuenta {
     @Id
@@ -40,6 +42,7 @@ public class Cuenta {
     private BigDecimal saldo;
 
     @Column(name = "estatus")
+    @Enumerated(EnumType.STRING)
     private EstatusCuenta estatus = EstatusCuenta.ACTIVA;
 
 
