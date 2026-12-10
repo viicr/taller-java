@@ -7,6 +7,7 @@ import lombok.Setter;
 import mx.taller.cuentas_api.exception.SaldoInsuficienteException;
 import mx.taller.cuentas_api.exception.DatoInvalidoException;
 import mx.taller.cuentas_api.exception.MontoInvalidoException;
+import mx.taller.cuentas_api.util.MontoUtil;
 
 
 
@@ -44,9 +45,7 @@ public class Cuenta {
 
     //Ciclo 8 R3: saldo insuficiente
     public void cargar(BigDecimal monto) {
-        if (monto.signum() <= 0) {
-            throw new MontoInvalidoException("El monto debe ser mayor que cero");
-        }
+        MontoUtil.validarPositivo(monto);
         if (saldo.compareTo(monto) < 0) {
             throw new SaldoInsuficienteException("El saldo es insuficiente");
         }
@@ -63,9 +62,7 @@ public class Cuenta {
     }
 
     public void abonar(BigDecimal monto) {
-        if (monto.signum() <= 0) {
-            throw new MontoInvalidoException("El monto debe ser mayor que cero");
-        }
+        MontoUtil.validarPositivo(monto);
         saldo = saldo.add(monto);
     }
 
