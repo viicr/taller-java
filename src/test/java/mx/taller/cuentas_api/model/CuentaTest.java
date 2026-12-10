@@ -50,6 +50,16 @@ public class CuentaTest {
     }
 
     @Test
+    @DisplayName("Ciclo 11: desbloquear devuelve la cuenta a activa")
+    public void desbloquearDevuelveLaCuentaAActiva() {
+        cuenta.bloquear();
+
+        cuenta.desbloquear();
+
+        assertEquals(EstatusCuenta.ACTIVA, cuenta.getEstatus());
+    }
+
+    @Test
     @DisplayName("Ciclo 2 (R1): el titular vacío o nulo es un dato inválido")
     public void titularVacioONuloEsInvalido() {
         assertAll(
