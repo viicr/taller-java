@@ -83,5 +83,8 @@ public class Cuenta {
         estatus = EstatusCuenta.ACTIVA;
     }
 
+    public void setId(Long id) {
+        this.id = id;
+    }
 
 }

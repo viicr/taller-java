@@ -1,0 +1,65 @@
+package mx.taller.cuentas_api.service.impl;
+
+import static org.junit.jupiter.api.Assertions.assertAll;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+import java.math.BigDecimal;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import mx.taller.cuentas_api.model.Cuenta;
+import mx.taller.cuentas_api.repository.CuentaRepository;
+import mx.taller.cuentas_api.service.NumeroCuentaService;
+
+/**
+ * Material base del módulo 6: esqueleto vacío. Aquí van las anotaciones de
+ * Mockito, los dobles de prueba y cada prueba, una a la vez y antes de su código.
+ */
+
+@ExtendWith(MockitoExtension.class)
+class CuentaServiceImplTest {
+
+    @Mock 
+    private CuentaRepository cuentaRepository;
+
+    @Mock 
+    private NumeroCuentaService numeroCuentaService;
+
+    @InjectMocks 
+    private CuentaServiceImpl cuentaService;
+
+    @Test 
+    @DisplayName ("P1. Abrir y guardar la cuenta")
+    public void abrirCuentaYGuardarTest(){
+        when(numeroCuentaService.siguiente()).thenReturn("10000000");
+        when(cuentaRepository.save(any(Cuenta.class)))
+        .thenAnswer((invocation)->{
+            Cuenta c = invocation.getArgument(0);
+            c.setId(1L);
+            return c;
+        });
+
+        Cuenta cuenta = 
+            cuentaService.abrir("Hugo", new BigDecimal("100.00"));
+
+            //assert
+            assertAll(
+                () -> assertEquals(1L, cuenta.getId()),
+                () -> assertEquals("10000000", cuenta.getNumero())
+
+            );
+
+            verify(numeroCuentaService, times(1)).siguiente();
+            verify(cuentaRepository).save(any(Cuenta.class));
+    }
+
+}
