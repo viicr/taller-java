@@ -72,6 +72,17 @@ public class CuentaTest {
     }
 
     @Test
+    @DisplayName("Ciclo 13: una cuenta bloqueada no acepta cargos y conserva el saldo")
+    public void cuentaBloqueadaNoAceptaCargos() {
+        cuenta.bloquear();
+
+        assertThrows(CuentaBloqueadaException.class,
+                () -> cuenta.cargar(new BigDecimal("25.00")));
+
+        assertEquals(0, new BigDecimal("100.00").compareTo(cuenta.getSaldo()));
+    }
+
+    @Test
     @DisplayName("Ciclo 2 (R1): el titular vacío o nulo es un dato inválido")
     public void titularVacioONuloEsInvalido() {
         assertAll(

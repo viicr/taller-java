@@ -48,6 +48,9 @@ public class Cuenta {
 
     //Ciclo 8 R3: saldo insuficiente
     public void cargar(BigDecimal monto) {
+        if (estatus == EstatusCuenta.BLOQUEADA) {
+            throw new CuentaBloqueadaException("La cuenta está bloqueada");
+        }
         MontoUtil.validarPositivo(monto);
         if (saldo.compareTo(monto) < 0) {
             throw new SaldoInsuficienteException("El saldo es insuficiente");
