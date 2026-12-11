@@ -17,4 +17,5 @@ public interface CuentaService {
     Cuenta actualizarTitular(Long id, String titular);
 
     void cerrar(Long id);
+
 }
